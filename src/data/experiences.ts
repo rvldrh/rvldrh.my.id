@@ -81,30 +81,6 @@ const experiences: IExperienceItem[] = [
     ],
   },
   {
-    designation: "Website Developer",
-    company: "PT Berlian Muda Sukses",
-    startDate: "Jun 2023",
-    isCurrentJob: true,
-    location: "Malang, Indonesia",
-    description: [
-      "Developed and maintained web applications using Next.js and React.js.",
-      "Collaborated with cross-functional teams to implement new features and improve existing codebase.",
-      "Implemented responsive design principles to ensure optimal user experience across devices.",
-    ],
-  },
-  {
-    designation: "Multimedia Assistant",
-    company: "PT Berlian Muda Sukses",
-    startDate: "Jun 2023",
-    isCurrentJob: true,
-    location: "Remote",
-    description: [
-      "Created visual designs and multimedia content for various company campaigns.",
-      "Designed banners and totems for SMK 12 as part of brand development.",
-      "Ensured consistent visual identity aligned with the company's branding guidelines.",
-    ],
-  },
-  {
     designation: "Web Developer",
     company: "PT Berlian Muda Sukses",
     startDate: "Jun 2023",
