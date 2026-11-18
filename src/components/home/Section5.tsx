@@ -7,11 +7,16 @@ import projects from "@/data/projects";
 const HomeSection5 = ({ id }: { id: string }) => {
   return (
     <ResponsiveBox
-      classNames="dark:bg-[var(--bgColor)] bg-[var(--bgColor)] dark:bg-grid-white/[0.1] bg-grid-white/[0.1] min-h-screen items-center justify-center"
+      classNames="bg-[var(--bgColor)] border-t border-[var(--textColor10)] items-center"
       id={id}
     >
-      <ConstrainedBox classNames="p-4 py-16">
-        <SectionTitle>Recent Works</SectionTitle>
+      <ConstrainedBox classNames="px-6 py-24">
+        <SectionTitle
+          index="04 — Selected work"
+          caption="Things I've built recently, from client work to side projects."
+        >
+          Projects
+        </SectionTitle>
 
         <ProjectList projects={projects} />
       </ConstrainedBox>

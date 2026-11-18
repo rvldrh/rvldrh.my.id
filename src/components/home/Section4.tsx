@@ -8,13 +8,18 @@ import skills from "@/data/skills";
 const HomeSection4 = ({ id }: { id: string }) => {
   return (
     <ResponsiveBox
-      classNames="dark:bg-[var(--dialogColor)] bg-[var(--dialogColor)] min-h-screen items-center justify-center dark:bg-dot-white/[0.15] bg-dot-white/[0.15]"
+      classNames="bg-[var(--dialogColor)] border-t border-[var(--textColor10)] items-center"
       id={id}
     >
-      <ConstrainedBox classNames="p-4 py-16">
-        <SectionTitle>Skills</SectionTitle>
+      <ConstrainedBox classNames="px-6 py-24">
+        <SectionTitle
+          index="03 — Toolbox"
+          caption="Languages, frameworks and tools I reach for most."
+        >
+          Skills
+        </SectionTitle>
 
-        <GridBox classNames="justify-items-center grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 md:grid-cols-2 mt-16">
+        <GridBox classNames="grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-14 gap-5">
           {skills.map((skill, index) => {
             return <SkillItem key={`skill-${index}`} data={skill} />;
           })}

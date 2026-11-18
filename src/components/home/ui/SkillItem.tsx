@@ -1,43 +1,44 @@
 import type { ISkillListItem } from "@/types";
 import Image from "next/image";
-import CardBox from "@/components/core/CardBox";
 import Row from "@/components/core/Row";
-import Column from "@/components/core/Column";
 
 const SkillItem = ({ data }: { data: ISkillListItem }) => {
   return (
-    <CardBox classNames="p-4 items-center justify-start rounded-[var(--borderRadius)] border border-[rgba(255,255,255,0.10)] dark:bg-[var(--primaryColor5)] bg-[var(--primaryColor5)] shadow-[2px_4px_16px_0px_rgba(100,100,100,0.06)_inset] w-full group">
-      <p className="text-lg/6 font-semibold text-center">{data.title}</p>
+    <div className="group flex h-full w-full flex-col gap-6 rounded-[var(--borderRadius)] border border-[var(--textColor10)] bg-[var(--bgColor)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--primaryColor50)]">
+      <div className="flex items-center justify-between">
+        <h3 className="font-display text-xl/7 font-semibold">{data.title}</h3>
+        <span className="font-mono-label text-[0.65rem] text-[var(--primaryColor)]">
+          {String(data.items.length).padStart(2, "0")}
+        </span>
+      </div>
 
       {data.items.length > 0 ? (
-        <Row classNames="gap-4 mt-8 flex-wrap justify-center items-center">
+        <Row classNames="gap-3 flex-wrap items-start">
           {data.items.map((skill, index) => {
             return (
-              <Column
+              <span
                 key={`skill-item-${index}`}
-                classNames="items-center gap-1 text-[var(--textColor)]"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--textColor20)] bg-[var(--textColor10)] py-1.5 pl-2 pr-3 text-xs/5 text-[var(--textColor)]"
               >
                 {skill.icon ? (
                   <Image
                     src={skill.icon}
-                    alt={`logo-${skill.title}`}
-                    width={144}
-                    height={144}
-                    sizes="100%"
+                    alt=""
+                    aria-hidden
+                    width={48}
+                    height={48}
+                    sizes="24px"
                     loading="lazy"
-                    placeholder="blur"
-                    blurDataURL="/images/logical-thinking.png"
-                    className="w-12 lg:w-14 h-auto aspect-square object-cover"
+                    className="h-5 w-5 object-contain"
                   />
                 ) : null}
-
-                <p className="text-xs/6 font-normal">{skill.title}</p>
-              </Column>
+                {skill.title}
+              </span>
             );
           })}
         </Row>
       ) : null}
-    </CardBox>
+    </div>
   );
 };
 

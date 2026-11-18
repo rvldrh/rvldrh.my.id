@@ -1,5 +1,5 @@
 import "./globals.scss";
-import { Poppins } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from "next/font/google";
 import { ReactNode } from "react";
 import { Metadata } from "next";
 import dynamic from "next/dynamic";
@@ -8,29 +8,28 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import AnalyticsEvents from "@/components/common/AnalyticsEvents";
 
-const poppins = Poppins({
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
+const display = Bricolage_Grotesque({
   subsets: ["latin", "latin-ext"],
   display: "swap",
-  preload: true,
-  fallback: [
-    "system-ui",
-    "arial",
-    "BlinkMacSystemFont",
-    "Segoe UI",
-    "Roboto",
-    "Oxygen",
-    "Ubuntu",
-    "Fira Sans",
-    "Droid Sans",
-  ],
+  variable: "--font-display",
+});
+
+const body = DM_Sans({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-body",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
   title: "Rivaldo Rizky Habibie",
   description:
-    "Rivaldo Rizky Habibie is a Full Stack Developer, SDE, and Open Source enthusiast. Explore my portfolio to see my work and connect with me.",
+    "Rivaldo Rizky Habibie — Information Technology student and web developer. Explore selected projects, experience and skills.",
   robots: {
     index: true,
     follow: true,
@@ -98,7 +97,7 @@ const isDebug = process.env.NODE_ENV === "development";
 
 const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
   return (
-    <html lang="en" className={poppins.className}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body className={isDebug ? "debug-screens" : ""}>
         {isDebug ? null : (
           <>

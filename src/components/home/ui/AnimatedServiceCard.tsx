@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, motion } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/utils/cn";
 import { IServiceItem } from "@/types";
 import Image from "next/image";
@@ -152,30 +152,53 @@ const IconSkeleton = ({ item }: Readonly<{ item: IServiceItem }>) => {
   );
 };
 
+type Star = {
+  top: number;
+  left: number;
+  moveX: number;
+  moveY: number;
+  opacity: number;
+  duration: number;
+};
+
 const Sparkles = () => {
-  const randomMove = () => Math.random() * 2 - 1;
-  const randomOpacity = () => Math.random();
-  const random = () => Math.random();
+  // Random values are generated only on the client after mount,
+  // so server HTML and first client render match (no hydration error).
+  const [stars, setStars] = useState<Star[]>([]);
+
+  useEffect(() => {
+    setStars(
+      Array.from({ length: 12 }, () => ({
+        top: Math.random() * 100,
+        left: Math.random() * 100,
+        moveX: Math.random() * 2 - 1,
+        moveY: Math.random() * 2 - 1,
+        opacity: Math.random(),
+        duration: Math.random() * 2 + 4,
+      }))
+    );
+  }, []);
+
   return (
     <div className="absolute inset-0">
-      {[...Array(12)].map((_, i) => (
+      {stars.map((s, i) => (
         <motion.span
           key={`star-${i}`}
           animate={{
-            top: `calc(${random() * 100}% + ${randomMove()}px)`,
-            left: `calc(${random() * 100}% + ${randomMove()}px)`,
-            opacity: randomOpacity(),
+            top: `calc(${s.top}% + ${s.moveY}px)`,
+            left: `calc(${s.left}% + ${s.moveX}px)`,
+            opacity: s.opacity,
             scale: [1, 1.2, 0],
           }}
           transition={{
-            duration: random() * 2 + 4,
+            duration: s.duration,
             repeat: Infinity,
             ease: "linear",
           }}
           style={{
             position: "absolute",
-            top: `${random() * 100}%`,
-            left: `${random() * 100}%`,
+            top: `${s.top}%`,
+            left: `${s.left}%`,
             width: `2px`,
             height: `2px`,
             borderRadius: "50%",

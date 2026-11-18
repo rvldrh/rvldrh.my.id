@@ -8,11 +8,16 @@ import experiences from "@/data/experiences";
 const HomeSection3 = ({ id }: { id: string }) => {
   return (
     <ResponsiveBox
-      classNames="dark:bg-[var(--bgColor)] bg-[var(--bgColor)] dark:bg-grid-white/[0.1] bg-grid-white/[0.1] min-h-screen items-center justify-center"
+      classNames="bg-[var(--bgColor)] border-t border-[var(--textColor10)] items-center"
       id={id}
     >
-      <ConstrainedBox classNames="p-4 py-16">
-        <SectionTitle>Experiences</SectionTitle>
+      <ConstrainedBox classNames="px-6 py-24">
+        <SectionTitle
+          index="02 — Where I've worked"
+          caption="A timeline of roles, projects and what I learned along the way."
+        >
+          Experience
+        </SectionTitle>
 
         <Timeline
           data={experiences.map((exp, i) => ({

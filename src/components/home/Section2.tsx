@@ -7,11 +7,16 @@ import services from "@/data/services";
 const HomeSection2 = ({ id }: { id: string }) => {
   return (
     <ResponsiveBox
-      classNames="dark:bg-[var(--dialogColor)] bg-[var(--dialogColor)] min-h-screen items-center justify-center dark:bg-dot-white/[0.15] bg-dot-white/[0.15] rounded-md"
+      classNames="bg-[var(--dialogColor)] border-t border-[var(--textColor10)] items-center"
       id={id}
     >
-      <ConstrainedBox classNames="p-4 py-16 z-20">
-        <SectionTitle>Services</SectionTitle>
+      <ConstrainedBox classNames="px-6 py-24 z-20">
+        <SectionTitle
+          index="01 — What I do"
+          caption="Areas where I can help you ship something solid."
+        >
+          Services
+        </SectionTitle>
         <HoverLayoutGrid cards={services} />
       </ConstrainedBox>
     </ResponsiveBox>
