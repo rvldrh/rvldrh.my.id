@@ -15,10 +15,10 @@ export const galleryItems = [
   },
   {
     type: "video",
-    src: "/gallery/project/final.mp4",
-    alt: "Demo Video of E-Commerce App",
-    title: "E-Commerce App",
-    description: "A demo video showcasing the features of the E-Commerce App.",
+    src: "/gallery/project/myd-2024.mp4",
+    alt: "Demo Video of Up-Chise App",
+    title: "Up-Chise",
+    description: "A demo video showcasing the Up-Chise app.",
   },
   {
     type: "video",
