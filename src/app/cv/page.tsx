@@ -172,7 +172,7 @@ export default function CVPage() {
               <div key={g.title}>
                 <p className="text-sm font-medium">{g.title}</p>
                 <p className="mt-1 text-sm text-muted">
-                  {g.items.map((s) => `${s.title} (${s.level.toLowerCase()})`).join(", ")}
+                  {g.items.map((s) => s.title).join(", ")}
                 </p>
               </div>
             ))}

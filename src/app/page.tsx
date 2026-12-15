@@ -29,8 +29,6 @@ const FEATURED = [
   "sportline",
 ];
 
-const levelDots = { Expert: 3, Intermediate: 2, Beginner: 1 } as const;
-
 export default function HomePage() {
   const projects = getProjects();
   const certificates = getCertificates();
@@ -272,42 +270,24 @@ export default function HomePage() {
           <ExperienceList items={experiences} />
         </Tile>
 
-        {/* Skills (old Toolbox section) */}
+        {/* Skills (old Toolbox section), shown without self-rated levels */}
         <Tile id="skills" delay={0.05} className="flex flex-col gap-4 p-6 md:col-span-2" interactive={false}>
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <p className="label">Toolbox</p>
-            <p className="flex items-center gap-3 text-[11px] text-subtle">
-              {Object.entries(levelDots).map(([k, n]) => (
-                <span key={k} className="flex items-center gap-1">
-                  <span className="flex gap-0.5">
-                    {[1, 2, 3].map((d) => (
-                      <span key={d} className={`h-1.5 w-1.5 rounded-full ${d <= n ? "bg-accent-text" : "bg-line-strong"}`} />
-                    ))}
-                  </span>
-                  {k}
-                </span>
-              ))}
-            </p>
+            <p className="label">Tech I work with</p>
+            <p className="text-xs text-subtle">Used in the projects above</p>
           </div>
-          <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+          <div className="flex flex-col gap-4">
             {skills.map((g) => (
               <div key={g.title}>
                 <p className="mb-2 text-sm font-medium text-fg">{g.title}</p>
-                <ul className="flex flex-col gap-1.5">
+                <ul className="flex flex-wrap gap-1.5">
                   {g.items.map((s) => (
-                    <li key={s.title} className="flex items-center justify-between gap-3 text-sm text-muted">
-                      <span className="flex items-center gap-2">
-                        <Image src={s.icon} alt="" width={20} height={20} className="h-4 w-4 object-contain" />
-                        {s.title}
-                      </span>
-                      <span className="flex gap-0.5" aria-label={s.level}>
-                        {[1, 2, 3].map((d) => (
-                          <span
-                            key={d}
-                            className={`h-1.5 w-1.5 rounded-full ${d <= levelDots[s.level] ? "bg-accent-text" : "bg-line-strong"}`}
-                          />
-                        ))}
-                      </span>
+                    <li
+                      key={s.title}
+                      className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-2.5 py-1.5 text-[13px] text-muted transition-colors hover:border-fg/30 hover:text-fg"
+                    >
+                      <Image src={s.icon} alt="" width={20} height={20} className="h-4 w-4 object-contain" />
+                      {s.title}
                     </li>
                   ))}
                 </ul>
