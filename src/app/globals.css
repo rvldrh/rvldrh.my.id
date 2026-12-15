@@ -179,3 +179,76 @@
     display: none !important;
   }
 }
+
+/* ATS print resume (src/features/cv/PrintResume.tsx) */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .resume {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.35;
+    color: #111;
+  }
+  .resume h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18pt;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin: 0;
+  }
+  .resume h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 2px;
+    margin: 10pt 0 5pt;
+  }
+  .resume p {
+    margin: 0 0 3pt;
+  }
+  .resume-title {
+    font-size: 11pt;
+    margin-top: 2pt !important;
+  }
+  .resume-contact {
+    font-size: 9.5pt;
+    color: #333;
+  }
+  .resume-item {
+    margin-bottom: 6pt;
+    break-inside: avoid;
+  }
+  .resume-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12pt;
+  }
+  .resume-row span {
+    white-space: nowrap;
+  }
+  .resume ul {
+    margin: 1pt 0 0;
+    padding-left: 14pt;
+    list-style: disc;
+  }
+  .resume li {
+    margin-bottom: 1pt;
+  }
+  .resume section {
+    break-inside: auto;
+  }
+  .resume h2 {
+    break-after: avoid;
+  }
+}
