@@ -1,42 +1,42 @@
 import type { SkillGroup } from "./types";
 
-/** Skill groups and levels from the old Skills section (PostgreSQL was commented out there; it is back now). */
+/** Skill groups from the old Skills section, without self-rated levels. */
 export const skills: SkillGroup[] = [
   {
     title: "Programming Languages",
     items: [
-      { title: "JavaScript", level: "Expert", icon: "/skills/javascript.svg" },
-      { title: "TypeScript", level: "Intermediate", icon: "/skills/typescript.svg" },
+      { title: "JavaScript", icon: "/skills/javascript.svg" },
+      { title: "TypeScript", icon: "/skills/typescript.svg" },
     ],
   },
   {
     title: "Frontend Development",
     items: [
-      { title: "Next.js", level: "Expert", icon: "/skills/nextjs.png" },
-      { title: "React.js", level: "Expert", icon: "/skills/react.svg" },
+      { title: "Next.js", icon: "/skills/nextjs.png" },
+      { title: "React.js", icon: "/skills/react.svg" },
     ],
   },
   {
     title: "Backend Development",
     items: [
-      { title: "Node.js", level: "Expert", icon: "/skills/nodejs.svg" },
-      { title: "Express.js", level: "Expert", icon: "/skills/express.svg" },
+      { title: "Node.js", icon: "/skills/nodejs.svg" },
+      { title: "Express.js", icon: "/skills/express.svg" },
     ],
   },
   {
     title: "Database Management",
     items: [
-      { title: "PostgreSQL", level: "Intermediate", icon: "/skills/postgresql.svg" },
-      { title: "MongoDB", level: "Intermediate", icon: "/skills/mongodb.svg" },
-      { title: "MySQL", level: "Beginner", icon: "/skills/mysql.svg" },
+      { title: "PostgreSQL", icon: "/skills/postgresql.svg" },
+      { title: "MongoDB", icon: "/skills/mongodb.svg" },
+      { title: "MySQL", icon: "/skills/mysql.svg" },
     ],
   },
   {
     title: "Nontechnical Skills",
     items: [
-      { title: "Problem Solving", level: "Expert", icon: "/images/logical-thinking.png" },
-      { title: "Collaboration", level: "Expert", icon: "/images/collaboration.png" },
-      { title: "Analytical Skills", level: "Expert", icon: "/images/analytical-skills.png" },
+      { title: "Problem Solving", icon: "/images/logical-thinking.png" },
+      { title: "Collaboration", icon: "/images/collaboration.png" },
+      { title: "Analytical Skills", icon: "/images/analytical-skills.png" },
     ],
   },
 ];

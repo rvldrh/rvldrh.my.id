@@ -74,9 +74,7 @@ export interface Service {
   icons: string[];
 }
 
-export type SkillLevel = "Expert" | "Intermediate" | "Beginner";
-
 export interface SkillGroup {
   title: string;
-  items: { title: string; level: SkillLevel; icon: string }[];
+  items: { title: string; icon: string }[];
 }
