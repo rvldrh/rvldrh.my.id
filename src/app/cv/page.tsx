@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faGlobe, faLocationDot } from "@fortawesome/free-solid-svg-icons";
 import Reveal from "@/components/ui/Reveal";
 import PrintButton from "@/features/cv/PrintButton";
+import PrintResume from "@/features/cv/PrintResume";
 import { profile, socials } from "@/content/profile";
 import { experiences } from "@/content/experiences";
 import { projects } from "@/content/projects";
@@ -50,7 +51,9 @@ export default function CVPage() {
   const github = socials.find((s) => s.name === "GitHub");
 
   return (
-    <div className="mx-auto max-w-4xl px-5 pb-24 pt-28 sm:px-6 md:pt-36 print:max-w-none print:p-0">
+    <>
+    <PrintResume />
+    <div className="mx-auto max-w-4xl px-5 pb-24 pt-28 sm:px-6 md:pt-36 print:hidden">
       <header className="flex flex-col gap-6 md:flex-row md:items-center">
         <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border border-line-strong">
           <Image src={profile.photo} alt={profile.name} fill sizes="112px" priority className="object-cover object-top" />
@@ -196,5 +199,6 @@ export default function CVPage() {
         </Section>
       </div>
     </div>
+    </>
   );
 }
