@@ -22,8 +22,10 @@ export interface IExperienceItem {
   endDate?: string;
   isCurrentJob: boolean;
   location: string;
+  employmentType?: string;
   shortDescription?: string;
   description: string[];
+  skills?: string[];
 }
 
 export enum RepoType {
@@ -35,6 +37,12 @@ export enum ProjectType {
   Personal,
   JobWork,
   Freelance,
+}
+
+export interface IProjectMedia {
+  type: "image" | "video";
+  src: string;
+  alt: string;
 }
 
 export interface IProjectItem {
@@ -49,6 +57,14 @@ export interface IProjectItem {
   tags?: string[];
   screenshots?: string[];
   about?: string;
+  /** Preview shown at the top of the project card */
+  media?: IProjectMedia;
+  /** e.g. "Oct 2026 – Present" */
+  period?: string;
+  /** Company, client or organization the project belongs to */
+  organization?: string;
+  /** Featured cards span two columns on large screens */
+  featured?: boolean;
 }
 
 export type IServiceItem = {

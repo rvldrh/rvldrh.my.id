@@ -1,46 +1,102 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import ConstrainedBox from "@/components/core/constrained-box";
 import ResponsiveBox from "@/components/core/ResponsiveBox";
 import SectionTitle from "@/components/common/SectionTitle";
-import { galleryItems } from "@/data/galery";
+import ProjectMedia from "@/components/home/ui/ProjectMedia";
+import { galleryItems, type GalleryCategory } from "@/data/galery";
+
+const filters: ("All" | GalleryCategory)[] = [
+  "All",
+  "Client work",
+  "Campus",
+  "School",
+  "Design",
+];
 
 const GallerySection = ({ id }: { id: string }) => {
+  const [active, setActive] = useState<(typeof filters)[number]>("All");
+
+  const items = useMemo(
+    () =>
+      active === "All"
+        ? galleryItems
+        : galleryItems.filter((item) => item.category === active),
+    [active]
+  );
+
   return (
     <section id={id} className="w-full">
-      <ResponsiveBox
-        classNames="dark:bg-[var(--bgColor)] bg-[var(--bgColor)] dark:bg-grid-white/[0.1] bg-grid-white/[0.1] min-h-screen items-center justify-center"
-      >
-        <ConstrainedBox classNames="p-4 py-16">
-          <SectionTitle>Gallery</SectionTitle>
+      <ResponsiveBox classNames="bg-[var(--bgColor)] min-h-screen items-center">
+        <ConstrainedBox classNames="px-6 py-24">
+          <SectionTitle
+            index="Screens & recordings"
+            caption="Screens and recordings from client apps, campus projects and school work."
+          >
+            Gallery
+          </SectionTitle>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-            {galleryItems.map((item, index) => (
-              <div
-              key={index}
-              className="relative group rounded overflow-hidden border border-gray-200 dark:border-gray-700 shadow-md"
+          <div
+            role="tablist"
+            aria-label="Filter gallery"
+            className="mt-10 flex flex-wrap gap-2"
+          >
+            {filters.map((filter) => {
+              const selected = filter === active;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActive(filter)}
+                  className={`min-h-[40px] rounded-full border px-4 font-mono-label text-[0.7rem] transition-colors duration-200 ${
+                    selected
+                      ? "border-[var(--primaryColor)] bg-[var(--primaryColor)] text-[var(--bgColor)]"
+                      : "border-[var(--textColor20)] text-[var(--textColor80)] hover:border-[var(--primaryColor50)] hover:text-[var(--textColor)]"
+                  }`}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((item) => (
+              <figure
+                key={item.src}
+                className="group flex flex-col overflow-hidden rounded-[var(--borderRadius)] border border-[var(--textColor10)] bg-[var(--dialogColor)] transition-colors duration-300 hover:border-[var(--primaryColor50)]"
               >
-                {item.type === "video" ? (
-                  <video
-                    src={item.src}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-60 object-cover transition duration-300 group-hover:brightness-50"
-                  >
-                    Your browser does not support the video tag.
-                  </video>
-                ) : (
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    className="w-full h-60 object-cover transition duration-300 group-hover:brightness-50"
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bgColor)]">
+                  <ProjectMedia
+                    media={{ type: item.type, src: item.src, alt: item.alt }}
+                    title={item.title}
+                    icon="/skills/nextjs.png"
                   />
-                )}
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-center items-center text-center px-4">
-                  <h3 className="text-lg font-semibold text-white mb-1">{item.title}</h3>
-                  <p className="text-sm text-gray-200">{item.description}</p>
+                  {item.type === "video" ? (
+                    <span className="pointer-events-none absolute left-3 top-3 rounded-md bg-[var(--bgColor80)] px-2 py-1 font-mono-label text-[0.6rem] text-[var(--textColor80)] backdrop-blur-sm">
+                      Video
+                    </span>
+                  ) : null}
                 </div>
-              </div>
+
+                <figcaption className="flex flex-1 flex-col gap-2 p-5">
+                  <div className="flex items-center justify-between gap-3 font-mono-label text-[0.6rem] text-[var(--textColorLight)]">
+                    <span className="text-[var(--primaryColor)]">
+                      {item.category}
+                    </span>
+                    {item.year ? <span>{item.year}</span> : null}
+                  </div>
+                  <h3 className="font-display text-lg/6 font-semibold tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm/6 text-[var(--textColorLight)]">
+                    {item.description}
+                  </p>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </ConstrainedBox>
@@ -48,6 +104,5 @@ const GallerySection = ({ id }: { id: string }) => {
     </section>
   );
 };
-
 
 export default GallerySection;
