@@ -9,9 +9,9 @@ const config: Config = {
     container: { center: true, padding: "1.5rem" },
     extend: {
       colors: {
-        bg: "var(--bg)",
-        surface: "var(--surface)",
-        inner: "var(--inner)",
+        bg: withAlpha("--bg-rgb"),
+        surface: withAlpha("--surface-rgb"),
+        inner: withAlpha("--inner-rgb"),
         line: "var(--border)",
         "line-strong": "var(--line)",
         fg: withAlpha("--fg-rgb"),
