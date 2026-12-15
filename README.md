@@ -1,112 +1,72 @@
-# 🚀 Rivaldo Rizky Habibie — Personal Portfolio
+# Rivaldo Rizky Habibie, Personal Portfolio
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-rvldrh.my.id-blue?style=for-the-badge\&logo=vercel)](https://rvldrh.my.id)
-[![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge\&logo=nextdotjs\&logoColor=white)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge\&logo=react\&logoColor=61DAFB)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge\&logo=typescript\&logoColor=white)](https://www.typescriptlang.org/)
-[![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge\&logo=vercel)](https://vercel.com/)
+[![Live](https://img.shields.io/badge/Live-rvldrh.my.id-E11D48?style=for-the-badge&logo=vercel)](https://rvldrh.my.id)
+[![Next.js](https://img.shields.io/badge/Next.js_14-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-> Modern personal portfolio website to showcase my projects, skills, and experience as a Full Stack Developer.
+Portfolio of a frontend and full-stack developer from Malang: an interactive bento home page, every project
+with its own case study, certificates and a gallery you can open full size, and a printable CV.
 
----
+## Pages
 
-## 🌐 Live Demo
+| Route | What's there |
+| --- | --- |
+| `/` | Bento home: intro, numbers, selected work, full-stack flow, all projects, services, certificates, gallery, experience, toolbox, education, contact |
+| `/projects` | All projects with category filters |
+| `/projects/[slug]` | Case study per project |
+| `/certificates` | All certificates with a lightbox (BNSP and Telkom show their back pages) |
+| `/gallery` | Screenshots and demo videos with a lightbox |
+| `/cv` | Printable CV (Print or save as PDF) |
 
-🔗 [https://rvldrh.my.id](https://rvldrh.my.id)
+Old URLs redirect: `/certificate` goes to `/certificates`, `/payment` goes to `/#contact`.
 
----
-## 📋 About
+## Stack
 
-This portfolio website represents my professional identity as a Full Stack Developer.
-It highlights my projects, technical skills, work experience, and certifications in a clean and modern interface.
+Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Framer Motion, Font Awesome icons,
+Vercel Analytics and Speed Insights, Google Analytics (`NEXT_PUBLIC_GA_ID`), Sentry.
 
----
+## Editing content
 
-## ✨ Features
+All content lives in `src/content`:
 
-* Responsive modern UI
-* Dark mode design
-* Smooth scrolling navigation
-* Project showcase with tech stack tags
-* Experience timeline
-* Skills categorization
-* Certificate gallery
-* Contact & social media integration
-* SEO optimized
+| File | Content |
+| --- | --- |
+| `profile.ts` | Name, headline, contact links, socials, navigation |
+| `projects.ts` | Projects, case study highlights and media |
+| `experiences.ts` | Roles shown on the home page and the CV |
+| `certificates.ts` | Certificates (add `back` for a second side) |
+| `gallery.ts` | Gallery screenshots and videos |
+| `services.ts`, `skills.ts` | Services, skill levels and the daily stack |
 
----
+Media goes in `public/gallery/project` and `public/gallery/serti`. A file listed in the content
+but missing from `public` is skipped at build time, so the site never shows a broken image.
+Counts on the site (projects, roles, certificates, screens) are computed from these files.
 
-## 🛠️ Tech Stack
+## Themes
 
-* Next.js
-* React.js
-* TypeScript
-* Tailwind CSS
-* Vercel
+Three palettes live in `src/app/globals.css` and are picked from the switcher in the nav:
+Crimson & Charcoal (default), Oxblood and Electric Scarlet. The choice is saved in `localStorage`.
 
----
-
-## 🚀 Getting Started
-
-### Clone Repository
-
-```bash
-git clone https://github.com/rvldrh/rvldrh.my.id.git
-cd rvldrh.my.id
-```
-
-### Install Dependencies
+## Running locally
 
 ```bash
 npm install
-```
-
-### Run Development Server
-
-```bash
-npm run dev
-```
-
-Open:
-
-```
-http://localhost:3000
-```
-
----
-
-## 🏗️ Build for Production
-
-```bash
+npm run dev        # http://localhost:4000
+npm run typecheck
 npm run build
-npm start
 ```
 
----
+### Environment
 
-## 📁 Project Structure
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics |
+| `NEXT_PUBLIC_RESUME_LINK` | Optional external CV file for "Download CV" (defaults to `/cv`) |
+| `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` | Sentry release uploads |
 
-```
-src/
-├── app/
-├── components/
-├── constants/
-├── styles/
-└── utils/
-```
+## Contact
 
----
-
-## 📬 Contact
-
-* 🌐 Website → [https://rvldrh.my.id](https://rvldrh.my.id)
-* 🐙 GitHub → [https://github.com/rvldrh](https://github.com/rvldrh)
-* 💼 LinkedIn → [https://linkedin.com/in/rivaldo-rizky-09982024a](https://linkedin.com/in/rivaldo-rizky-09982024a)
-* 📸 Instagram → [https://instagram.com/rvldrh](https://instagram.com/rvldrh)
-* 📧 Email → [rivaldo0347t@gmail.com](mailto:rivaldo0347t@gmail.com)
-
----
-
-## 📄 License
-
-This project is open source and available under the MIT License.
+- Website: [rvldrh.my.id](https://rvldrh.my.id)
+- GitHub: [@rvldrh](https://github.com/rvldrh)
+- LinkedIn: [rivaldo rizky](https://www.linkedin.com/in/rivaldo-rizky-09982024a/)
+- Email: rivaldo0347t@gmail.com
