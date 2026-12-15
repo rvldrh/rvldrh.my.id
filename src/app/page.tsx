@@ -59,6 +59,7 @@ export default function HomePage() {
       <div id="about" className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-4">
         {/* Intro */}
         <Tile className="flex flex-col justify-between gap-8 p-7 md:col-span-2 lg:row-span-2 lg:p-8" interactive={false}>
+          <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="relative h-14 w-14 overflow-hidden rounded-2xl border border-line-strong">
               <Image src={profile.photo} alt={profile.name} fill sizes="56px" priority className="object-cover object-top" />
@@ -67,6 +68,11 @@ export default function HomePage() {
               <p className="text-[15px] font-semibold">{profile.name}</p>
               <p className="label mt-0.5">{profile.title}</p>
             </div>
+          </div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-line-strong px-3 py-1.5 text-xs text-muted">
+              <span className="h-[7px] w-[7px] animate-pulse-dot rounded-full bg-live" />
+              {profile.available}
+            </span>
           </div>
           <div className="flex flex-col gap-4">
             <h1 className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-5xl lg:text-[3.35rem]">
