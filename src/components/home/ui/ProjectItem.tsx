@@ -1,9 +1,15 @@
-import { RepoType, type IProjectItem } from "@/types";
+import { ProjectType, RepoType, type IProjectItem } from "@/types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
-import Image from "next/image";
 import Link from "next/link";
+import ProjectMedia from "./ProjectMedia";
+
+const typeLabel: Record<ProjectType, string> = {
+  [ProjectType.Personal]: "Personal",
+  [ProjectType.JobWork]: "Work",
+  [ProjectType.Freelance]: "Client",
+};
 
 const ProjectItem = ({
   project,
@@ -13,93 +19,114 @@ const ProjectItem = ({
   index: number;
 }) => {
   const isPrivate = project.repoType === RepoType.Private;
+  const kind =
+    project.projectType !== undefined ? typeLabel[project.projectType] : null;
 
   return (
-    <article className="group relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-[var(--borderRadius)] border border-[var(--textColor10)] bg-[var(--dialogColor)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--primaryColor50)]">
+    <article
+      className={`group relative flex h-full flex-col overflow-hidden rounded-[var(--borderRadius)] border border-[var(--textColor10)] bg-[var(--dialogColor)] transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-[var(--primaryColor50)] ${
+        project.featured ? "md:col-span-2" : ""
+      }`}
+    >
+      {/* Preview */}
       <div
-        aria-hidden
-        className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[var(--primaryColor20)] opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-      />
+        className={`relative w-full overflow-hidden border-b border-[var(--textColor10)] bg-[var(--bgColor)] ${
+          project.featured ? "aspect-[16/9]" : "aspect-[16/10]"
+        }`}
+      >
+        <ProjectMedia
+          media={project.media}
+          title={project.title}
+          icon={project.icon}
+          priority={index === 0}
+        />
 
-      <div className="relative flex flex-col gap-5">
-        <div className="flex items-start justify-between">
-          <span className="font-mono-label text-xs text-[var(--textColorLight)]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
+          <span className="rounded-md bg-[var(--bgColor80)] px-2 py-1 font-mono-label text-[0.65rem] text-[var(--textColor80)] backdrop-blur-sm">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <span
-            className={`rounded-full border px-2.5 py-0.5 font-mono-label text-[0.6rem] ${
-              isPrivate
-                ? "border-[var(--textColor30)] text-[var(--textColorLight)]"
-                : "border-[var(--primaryColor50)] text-[var(--primaryColor)]"
-            }`}
-          >
-            {isPrivate ? "Private" : "Open source"}
-          </span>
+          {project.period ? (
+            <span className="rounded-md bg-[var(--bgColor80)] px-2 py-1 font-mono-label text-[0.65rem] text-[var(--textColor80)] backdrop-blur-sm">
+              {project.period}
+            </span>
+          ) : null}
         </div>
-
-        <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[var(--textColor10)] p-2">
-            <Image
-              src={project.icon}
-              alt={`project-${project.title}`}
-              width={100}
-              height={100}
-              sizes="48px"
-              loading="lazy"
-              className="h-full w-full object-contain"
-            />
-          </div>
-          <h3 className="font-display text-xl/6 font-semibold tracking-tight">
-            {project.title}
-          </h3>
-        </div>
-
-        <p className="text-sm/6 text-[var(--textColorLight)]">
-          {project.description}
-        </p>
       </div>
 
-      <div className="relative flex flex-col gap-5">
-        {project.tags && project.tags.length > 0 ? (
-          <ul className="flex flex-wrap gap-2">
-            {project.tags.map((tag, i) => (
-              <li
-                key={`tag-${i}`}
-                className="rounded-md bg-[var(--textColor10)] px-2 py-1 font-mono-label text-[0.6rem] text-[var(--textColor80)]"
+      {/* Body */}
+      <div className="flex flex-1 flex-col justify-between gap-6 p-6">
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono-label text-[0.65rem] text-[var(--textColorLight)]">
+            {kind ? <span className="text-[var(--primaryColor)]">{kind}</span> : null}
+            {kind && project.organization ? <span aria-hidden>/</span> : null}
+            {project.organization ? <span>{project.organization}</span> : null}
+          </div>
+
+          <h3
+            className={`font-display font-semibold tracking-tight ${
+              project.featured ? "text-2xl/7" : "text-xl/6"
+            }`}
+          >
+            {project.title}
+          </h3>
+
+          <p
+            className={`text-sm/6 text-[var(--textColorLight)] ${
+              project.featured ? "max-w-2xl" : ""
+            }`}
+          >
+            {project.description}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          {project.tags && project.tags.length > 0 ? (
+            <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
+              {project.tags.map((tag, i) => (
+                <li
+                  key={`tag-${i}`}
+                  className="rounded-md bg-[var(--textColor10)] px-2 py-1 font-mono-label text-[0.65rem] text-[var(--textColor80)]"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          <div className="flex items-center gap-4 border-t border-[var(--textColor10)] pt-3">
+            {project.githubUrl ? (
+              <Link
+                href={project.githubUrl}
+                aria-label={`${project.title} source code on GitHub`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 text-sm text-[var(--textColor)] transition-colors hover:text-[var(--primaryColor)]"
               >
-                {tag}
-              </li>
-            ))}
-          </ul>
-        ) : null}
+                <FontAwesomeIcon icon={faGithub} />
+                Code
+              </Link>
+            ) : (
+              <span className="inline-flex min-h-[44px] items-center font-mono-label text-[0.65rem] text-[var(--textColorLight)]">
+                {isPrivate ? "Private repo" : "No public repo"}
+              </span>
+            )}
 
-        <div className="flex items-center gap-3 border-t border-[var(--textColor10)] pt-4">
-          {project.githubUrl ? (
-            <Link
-              href={project.githubUrl}
-              aria-label={`${project.title} GitHub URL`}
-              target="_blank"
-              className="inline-flex min-h-[44px] items-center gap-2 text-sm text-[var(--textColor)] transition-colors hover:text-[var(--primaryColor)]"
-            >
-              <FontAwesomeIcon icon={faGithub} />
-              Code
-            </Link>
-          ) : null}
-
-          {project.url ? (
-            <Link
-              href={project.url}
-              aria-label={`${project.title} Project URL`}
-              target="_blank"
-              className="ml-auto inline-flex min-h-[44px] items-center gap-2 text-sm text-[var(--textColor)] transition-colors hover:text-[var(--primaryColor)]"
-            >
-              Live
-              <FontAwesomeIcon
-                icon={faArrowUpRightFromSquare}
-                className="text-xs"
-              />
-            </Link>
-          ) : null}
+            {project.url ? (
+              <Link
+                href={project.url}
+                aria-label={`Open ${project.title}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-auto inline-flex min-h-[44px] items-center gap-2 text-sm text-[var(--textColor)] transition-colors hover:text-[var(--primaryColor)]"
+              >
+                Visit
+                <FontAwesomeIcon
+                  icon={faArrowUpRightFromSquare}
+                  className="text-xs"
+                />
+              </Link>
+            ) : null}
+          </div>
         </div>
       </div>
     </article>

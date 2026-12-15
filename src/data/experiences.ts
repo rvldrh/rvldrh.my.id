@@ -2,6 +2,25 @@ import { IExperienceItem } from "@/types";
 
 const experiences: IExperienceItem[] = [
   {
+    designation: "Freelance Web Developer",
+    company: "CV Gubuk Properti",
+    startDate: "Oct 2026",
+    isCurrentJob: true,
+    location: "Remote",
+    employmentType: "Part-time",
+    shortDescription:
+      "I design, build and maintain Gubuk Property Dashboard, the internal web app the company's admin team uses every day to run house sales: master data, sales, installment schedules and payments, commissions, cancellations, construction orders and the cash book.",
+    description: [
+      "Built the full dashboard UI with Next.js 14 (App Router), React and TypeScript, including a sales wizard, booking detail pages, filterable data tables and Excel export.",
+      "Designed the Supabase (PostgreSQL) data layer: ordered SQL migrations, RPC functions, financial report views and role-based access policies for Superadmin, Developer, Location Admin and Expense Input.",
+      "Shipped a complete permission system with a \"view as\" mode for testing roles and an activity log for developers.",
+      "Cut database memory load by splitting heavy queries, paginating fetches per page and tuning realtime refresh.",
+      "Guard calculation accuracy with parity tests and Vitest unit tests, plus build, lint and typecheck gates before each release.",
+      "Handle ongoing client change requests through sprint plans, pull request notes and staged releases that keep the admin team's existing workflow intact.",
+    ],
+    skills: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Vitest"],
+  },
+  {
     designation: "React.js Developer Tech Class",
     company: "Telkom Digital Academy",
     startDate: "Dec 2024",
@@ -87,6 +106,7 @@ const experiences: IExperienceItem[] = [
     isCurrentJob: true,
     location: "Remote",
     description: [
+      "Built the Management System (Dec 2025) and the Marketing Management System (Jan 2026), two full-stack internal apps for daily operations and customer visit tracking.",
       "Built a fully responsive static website to establish the company's online presence.",
       "Collaborated with internal teams to align content with company branding.",
       "Implemented modern HTML, CSS, and JavaScript for clean and accessible web design.",
