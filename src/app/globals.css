@@ -6,8 +6,11 @@
 :root,
 [data-theme="crimson"] {
   --bg: #0d0d0d;
+  --bg-rgb: 13 13 13;
   --surface: #1a1a1a;
+  --surface-rgb: 26 26 26;
   --inner: #232323;
+  --inner-rgb: 35 35 35;
   --border: #2a2a2a;
   --line: #363636;
   --tile-hover: rgba(255, 255, 255, 0.18);
@@ -24,8 +27,11 @@
 
 [data-theme="oxblood"] {
   --bg: #0a0a0a;
+  --bg-rgb: 10 10 10;
   --surface: #121212;
+  --surface-rgb: 18 18 18;
   --inner: #1a1a1a;
+  --inner-rgb: 26 26 26;
   --border: #222222;
   --line: #2e2e2e;
   --tile-hover: rgba(255, 255, 255, 0.18);
@@ -38,8 +44,11 @@
 
 [data-theme="scarlet"] {
   --bg: #050505;
+  --bg-rgb: 5 5 5;
   --surface: #111111;
+  --surface-rgb: 17 17 17;
   --inner: #1a1a1a;
+  --inner-rgb: 26 26 26;
   --border: rgba(255, 42, 42, 0.2);
   --line: rgba(255, 42, 42, 0.3);
   --tile-hover: rgba(255, 42, 42, 0.6);
@@ -154,8 +163,11 @@
   :root,
   [data-theme] {
     --bg: #ffffff;
+  --bg-rgb: 255 255 255;
     --surface: #ffffff;
+  --surface-rgb: 255 255 255;
     --inner: #ffffff;
+  --inner-rgb: 255 255 255;
     --border: #dddddd;
     --line: #dddddd;
     --fg-rgb: 17 17 17;
