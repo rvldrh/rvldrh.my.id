@@ -3,41 +3,26 @@
 import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
 
-const Error = ({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) => {
+export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
-    // Log the error to Sentry
     Sentry.captureException(error);
   }, [error]);
 
   return (
-    <div
-      className={`relative flex flex-col justify-center items-center w-screen max-w-full min-h-screen p-4 m-0 overflow-hidden transition duration-300 ease-in-out`}
-    >
-      <p className="text-3xl/6 text-[var(--errorColor)]">
-        Something went wrong...!!!
-      </p>
-
-      <div className="border border-[var(--errorColor)] rounded-[var(--borderRadius)] mt-4 p-4">
-        <p className="text-base/6 text-[var(--errorColor)]">{error.message}</p>
-      </div>
-
+    <div className="mx-auto flex min-h-[80vh] max-w-site flex-col items-start justify-center gap-6 px-6 pt-24">
+      <p className="label">Something broke</p>
+      <h1 className="max-w-2xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-6xl">
+        This section failed to load.
+      </h1>
+      <p className="max-w-md text-muted">Try again. If it keeps happening, the error has already been reported.</p>
+      {error.digest ? <p className="font-mono text-xs text-subtle">Ref: {error.digest}</p> : null}
       <button
-        className="app__text_btn"
-        style={{
-          margin: "1rem auto 0",
-        }}
+        type="button"
         onClick={() => reset()}
+        className="inline-flex min-h-[46px] items-center rounded-xl bg-accent px-5 text-sm font-semibold text-on-accent hover:bg-accent-strong"
       >
-        Refresh
+        Try again
       </button>
     </div>
   );
-};
-
-export default Error;
+}
