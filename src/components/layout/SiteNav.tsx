@@ -86,9 +86,7 @@ export default function SiteNav() {
         <div className="flex items-center gap-2">
           <ThemeSwitcher className="hidden sm:flex" />
           <a
-            href={profile.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={profile.contactHref}
             className="hidden min-h-[40px] items-center rounded-xl bg-accent px-4 text-sm font-semibold text-on-accent shadow-glow transition-colors hover:bg-accent-strong sm:inline-flex"
           >
             Let&apos;s talk
@@ -132,9 +130,7 @@ export default function SiteNav() {
             <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-3">
               <ThemeSwitcher />
               <a
-                href={profile.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={profile.contactHref}
                 className="inline-flex min-h-[44px] items-center rounded-xl bg-accent px-4 text-sm font-semibold text-on-accent"
               >
                 Let&apos;s talk
