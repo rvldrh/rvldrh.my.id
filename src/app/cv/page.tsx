@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope, faGlobe, faLocationDot, faPhone } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope, faGlobe, faLocationDot } from "@fortawesome/free-solid-svg-icons";
 import Reveal from "@/components/ui/Reveal";
 import PrintButton from "@/features/cv/PrintButton";
 import { profile, socials } from "@/content/profile";
@@ -63,13 +63,8 @@ export default function CVPage() {
               <FontAwesomeIcon icon={faLocationDot} className="h-3.5 w-3.5" /> {profile.location}
             </li>
             <li>
-              <a href={profile.phoneHref} className="inline-flex items-center gap-2 hover:text-fg">
-                <FontAwesomeIcon icon={faPhone} className="h-3.5 w-3.5" /> {profile.phone}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 hover:text-fg">
-                <FontAwesomeIcon icon={faEnvelope} className="h-3.5 w-3.5" /> {profile.email}
+              <a href={profile.contactHref} className="inline-flex items-center gap-2 hover:text-fg">
+                <FontAwesomeIcon icon={faEnvelope} className="h-3.5 w-3.5" /> Email me
               </a>
             </li>
             <li>

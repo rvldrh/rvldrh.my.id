@@ -2,7 +2,6 @@ import {
   faGithub,
   faInstagram,
   faLinkedin,
-  faWhatsapp,
 } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
@@ -22,11 +21,8 @@ export const profile = {
     "Web developer with hands-on experience building responsive websites and web applications with JavaScript, TypeScript, React, Next.js and Node.js. Skilled on both the front end and the back end, with internship and mentoring experience, and growing as a full-stack developer.",
   location: "Malang, Indonesia",
   timezone: "Asia/Jakarta",
-  email: "rivaldo0347t@gmail.com",
-  phone: "+62 8963 9038 020",
-  phoneHref: "tel:+6289639038020",
-  whatsapp:
-    "https://api.whatsapp.com/send?phone=6289639038020&text=Haiii%20Rivaldoooo",
+  /** "Let's talk" opens an email draft; the address itself is never printed on the page. */
+  contactHref: "mailto:rivaldo0347t@gmail.com?subject=Hi%20Rivaldo",
   website: "https://rvldrh.my.id",
   photo: "/profile.jpeg",
   resumeUrl: process.env.NEXT_PUBLIC_RESUME_LINK || "/cv",
@@ -61,15 +57,9 @@ export const socials: SocialLink[] = [
     icon: faInstagram,
   },
   {
-    name: "WhatsApp",
-    handle: "+62 8963 9038 020",
-    url: profile.whatsapp,
-    icon: faWhatsapp,
-  },
-  {
     name: "Email",
-    handle: profile.email,
-    url: `mailto:${profile.email}`,
+    handle: "Send me an email",
+    url: profile.contactHref,
     icon: faEnvelope,
   },
 ];

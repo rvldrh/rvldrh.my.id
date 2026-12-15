@@ -332,7 +332,7 @@ export default function HomePage() {
                 Have a project in mind? Let&apos;s make it <span className="text-accent-text">happen</span>.
               </h2>
               <div className="flex flex-wrap gap-2.5">
-                <ButtonLink href={profile.whatsapp} external>
+                <ButtonLink href={profile.contactHref} external>
                   Let&apos;s talk <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
                 </ButtonLink>
                 <ButtonLink href={profile.resumeUrl} variant="secondary" external={profile.resumeUrl.startsWith("http")}>
