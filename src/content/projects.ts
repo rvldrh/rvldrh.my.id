@@ -1,0 +1,265 @@
+import type { Project } from "./types";
+
+const P = "/gallery/project";
+
+/**
+ * Every project from the old site, plus UniFind (previously only in the gallery).
+ * Screenshots marked "add file" are referenced but not in /public yet; the site
+ * skips them until the file exists.
+ */
+export const projects: Project[] = [
+  {
+    slug: "gubuk-property-dashboard",
+    title: "Gubuk Property Dashboard",
+    summary:
+      "Internal sales and finance system for a housing developer. Admins run each unit sale here, from location and house-type master data to installments, commissions, cancellations, construction orders and the cash book.",
+    category: "Work",
+    organization: "CV Gubuk Properti",
+    period: "Oct 2026 – Present",
+    year: "2026",
+    role: "Freelance web developer (part-time, remote)",
+    stack: ["Next.js 14", "React", "TypeScript", "Supabase", "PostgreSQL", "Vitest"],
+    highlights: [
+      "Built the full dashboard UI with Next.js 14 (App Router), React and TypeScript, including a sales wizard, booking detail pages, filterable data tables and Excel export.",
+      "Designed the Supabase (PostgreSQL) data layer: ordered SQL migrations, RPC functions, financial report views and role-based access policies for Superadmin, Developer, Location Admin and Expense Input.",
+      "Shipped a complete permission system with a \"view as\" mode for testing roles and an activity log for developers.",
+      "Cut database memory load by splitting heavy queries, paginating fetches per page and tuning realtime refresh.",
+      "Guard calculation accuracy with parity tests and Vitest unit tests, plus build, lint and typecheck gates before each release.",
+      "Handle ongoing client change requests through sprint plans, pull request notes and staged releases that keep the admin team's workflow intact.",
+    ],
+    media: [
+      { type: "image", src: `${P}/gubuk-dashboard.png`, alt: "Gubuk Property Dashboard sales table" }, // add file
+      { type: "image", src: `${P}/gubuk-sales-wizard.png`, alt: "Gubuk Property Dashboard sales wizard" }, // add file
+      { type: "image", src: `${P}/gubuk-booking-detail.png`, alt: "Gubuk Property Dashboard booking detail" }, // add file
+    ],
+    isPrivate: true,
+    icon: "/skills/nextjs.png",
+  },
+  {
+    slug: "braciate-2026",
+    title: "Brawijaya Festival Appreciate 2026",
+    summary:
+      "Frontend for the Braciate 2026 festival site at Universitas Brawijaya, from the coming-soon and landing pages to the admin side where student organizations send their submissions.",
+    category: "Campus",
+    organization: "Universitas Brawijaya",
+    period: "Jun 2026 – Oct 2026",
+    year: "2026",
+    role: "Frontend developer",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    highlights: [
+      "Coming-soon countdown page that ran before launch, then the full landing page.",
+      "Admin screens where student organizations send and track their submissions.",
+      "Reusable modal and detail components shared across the admin screens, built to the UI/UX team's mockups.",
+    ],
+    media: [
+      { type: "video", src: `${P}/braciate-landing.mp4`, alt: "Braciate 2026 landing page walkthrough" },
+      { type: "video", src: `${P}/braciate-coming-soon.mp4`, alt: "Braciate 2026 coming-soon page" },
+    ],
+    liveUrl: "https://braciate.ub.ac.id/",
+    isPrivate: true,
+    icon: "/skills/nextjs.png",
+  },
+  {
+    slug: "carevo",
+    title: "Carevo, AI Career Platform",
+    summary:
+      "Career planning app built in a BCC FILKOM team. Users explore career tracks, generate an ATS-friendly CV with AI and get bootcamp and certification picks. I built the frontend.",
+    category: "Campus",
+    organization: "BCC FILKOM UB",
+    period: "Apr 2026",
+    year: "2026",
+    role: "Frontend developer",
+    stack: ["React", "TypeScript", "Frontend"],
+    highlights: [
+      "Frontend selection project for Basic Computing Community (BCC).",
+      "Career path explorer with recommendations for UI/UX, frontend and backend tracks.",
+      "AI-generated, ATS-friendly CVs based on each user's profile and experience.",
+      "Bootcamp and certification suggestions matched to the chosen track.",
+    ],
+    media: [{ type: "video", src: `${P}/bcc-2025.mp4`, alt: "Carevo career platform demo" }],
+    isPrivate: true,
+    icon: "/skills/react.svg",
+  },
+  {
+    slug: "bms-marketing-system",
+    title: "Marketing Management System",
+    summary:
+      "Full-stack web app the marketing team at PT Berlian Muda Sukses uses to plan daily activities and log customer visits.",
+    category: "Work",
+    organization: "PT Berlian Muda Sukses",
+    period: "Jan 2026",
+    year: "2026",
+    stack: ["React", "Node.js", "Full-stack"],
+    media: [{ type: "image", src: `${P}/bms-marketing.png`, alt: "Marketing visit report table" }], // add file
+    isPrivate: true,
+    icon: "/skills/react.svg",
+  },
+  {
+    slug: "bms-management-system",
+    title: "Management System",
+    summary:
+      "Internal app for daily admin and operational work at PT Berlian Muda Sukses. React frontend with a separate Node.js and Express API.",
+    category: "Work",
+    organization: "PT Berlian Muda Sukses",
+    period: "Dec 2025",
+    year: "2025",
+    stack: ["React", "JavaScript", "Full-stack"],
+    media: [{ type: "image", src: `${P}/bms-management.png`, alt: "Management System daily task table" }], // add file
+    repoUrl: "https://github.com/rvldrh/DMS_BMS_Frontend",
+    icon: "/skills/javascript.svg",
+  },
+  {
+    slug: "bms-management-api",
+    title: "Management System API",
+    summary: "Node.js and Express backend that serves the PT Berlian Muda Sukses Management System.",
+    category: "Work",
+    organization: "PT Berlian Muda Sukses",
+    period: "Dec 2025",
+    year: "2025",
+    stack: ["Node.js", "Express", "Backend"],
+    media: [],
+    repoUrl: "https://github.com/rvldrh/BackendDMS",
+    icon: "/skills/nodejs.svg",
+  },
+  {
+    slug: "unifind",
+    title: "UniFind",
+    summary:
+      "Lost-and-found concept app, the final project for the Fundamentals of User Interface Design course. A non-production prototype for exploring user flows, interface design and usability.",
+    category: "Design",
+    organization: "Universitas Brawijaya",
+    year: "2025",
+    role: "UI/UX designer",
+    stack: ["Figma", "UI/UX", "Prototype"],
+    media: [{ type: "video", src: `${P}/final-ddap.mp4`, alt: "UniFind prototype walkthrough" }],
+    icon: "/skills/figma.png",
+  },
+  {
+    slug: "canteen-management-system",
+    title: "Canteen Management System",
+    summary:
+      "Canteen ordering system with admin, order history and customer views, built for the grade 12 Competency Assessment Exam (UKK) at SMK Telkom Malang.",
+    category: "School",
+    organization: "SMK Telkom Malang",
+    period: "Apr 2025",
+    year: "2025",
+    stack: ["TypeScript", "Frontend", "CRUD"],
+    highlights: [
+      "Admin dashboard for menu and order management.",
+      "Order history page with status tracking.",
+      "Customer view for browsing the menu and placing orders.",
+    ],
+    media: [
+      { type: "image", src: `${P}/kantin-admin.png`, alt: "Canteen admin dashboard" },
+      { type: "image", src: `${P}/kantin-history.png`, alt: "Canteen order history" },
+      { type: "image", src: `${P}/kantin-user.png`, alt: "Canteen customer view" },
+    ],
+    repoUrl: "https://github.com/rvldrh/UKK_Kantin_FE",
+    icon: "/skills/typescript.svg",
+  },
+  {
+    slug: "react-storybook",
+    title: "React Storybook",
+    summary:
+      "Reusable React components documented in Storybook, part of the frontend workflow during the industry class with Machine Vision Indonesia.",
+    category: "Work",
+    organization: "Machine Vision Indonesia",
+    period: "Jul 2024 – Oct 2024",
+    year: "2024",
+    stack: ["React", "Storybook", "Atomic Design"],
+    media: [{ type: "image", src: `${P}/react-storybook.png`, alt: "Storybook component preview" }],
+    repoUrl: "https://github.com/rvldrh/ReactStorybook",
+    icon: "/skills/react.svg",
+  },
+  {
+    slug: "mic-2024",
+    title: "MIC 2024 UI/UX Design",
+    summary: "App prototype for Moklet Idea Challenge 2024. The team qualified for demo day.",
+    category: "Design",
+    organization: "Moklet Idea Challenge",
+    year: "2024",
+    stack: ["Figma", "UI/UX", "Competition"],
+    media: [{ type: "image", src: `${P}/mic-2024.png`, alt: "MIC 2024 Figma prototype screens" }],
+    liveUrl: "https://www.figma.com/design/3qLIVpxsTr2H6f6W4Uh5sE/Prototype?node-id=103-65",
+    icon: "/skills/figma.png",
+  },
+  {
+    slug: "sportline",
+    title: "Sportline",
+    summary: "Sports e-commerce site, built with one teammate as the grade 11 final project.",
+    category: "School",
+    organization: "SMK Telkom Malang",
+    period: "May 2024",
+    year: "2024",
+    stack: ["JavaScript", "E-commerce", "Frontend"],
+    media: [{ type: "image", src: `${P}/sportline.png`, alt: "Sportline homepage" }],
+    repoUrl: "https://github.com/rvldrh/sportlinev3",
+    icon: "/skills/javascript.svg",
+  },
+  {
+    slug: "toko-online",
+    title: "Toko Online",
+    summary: "Dynamic online shop in native PHP for the grade 11 Level Up Exam.",
+    category: "School",
+    organization: "SMK Telkom Malang",
+    year: "2024",
+    stack: ["PHP", "MySQL", "Online shop"],
+    media: [{ type: "image", src: `${P}/toko-online.png`, alt: "Toko Online product listing" }],
+    repoUrl: "https://github.com/rvldrh/toko_online_rivaldo",
+    icon: "/skills/php.svg",
+  },
+  {
+    slug: "level-up-exam-api",
+    title: "Level Up Exam API",
+    summary: "Backend-only project for the grade 11 Level Up Exam (UKL).",
+    category: "School",
+    organization: "SMK Telkom Malang",
+    year: "2024",
+    stack: ["JavaScript", "Backend", "Node.js"],
+    media: [],
+    repoUrl: "https://github.com/rvldrh/UKL_Day",
+    icon: "/skills/javascript.svg",
+  },
+  {
+    slug: "pt-bms-company-profile",
+    title: "PT Berlian Muda Sukses Company Profile",
+    summary: "Responsive company profile site that set up PT Berlian Muda Sukses's online presence.",
+    category: "Work",
+    organization: "PT Berlian Muda Sukses",
+    year: "2023",
+    stack: ["HTML", "CSS", "JavaScript"],
+    media: [{ type: "image", src: `${P}/pt_bms.png`, alt: "PT Berlian Muda Sukses homepage" }],
+    repoUrl: "https://github.com/rvldrh/berlianmudasukses.my.id",
+    liveUrl: "https://berlianmudasukses.my.id/",
+    icon: "/skills/css.svg",
+  },
+  {
+    slug: "digiup-online-shop",
+    title: "DigiUp Online Shop",
+    summary: "Online shop task from the Telkom Education Foundation DigiUp training.",
+    category: "School",
+    organization: "Telkom Education Foundation",
+    year: "2023",
+    stack: ["JavaScript", "Online shop", "Training"],
+    media: [],
+    repoUrl: "https://github.com/rvldrh/olshop-DIGIUp",
+    icon: "/skills/javascript.svg",
+  },
+  {
+    slug: "mic-2022",
+    title: "MIC 2022 UI/UX Design",
+    summary: "App prototype for Moklet Idea Challenge 2022.",
+    category: "Design",
+    organization: "Moklet Idea Challenge",
+    year: "2022",
+    stack: ["Figma", "UI/UX", "Competition"],
+    media: [{ type: "image", src: `${P}/mic-2022.png`, alt: "MIC 2022 Figma prototype screens" }],
+    liveUrl:
+      "https://www.figma.com/proto/FFYDDRedFjqoTBK8Fbllwg/MIC_Keluarga_Cemara?page-id=0%3A1&node-id=1-19",
+    icon: "/skills/figma.png",
+  },
+];
+
+export const projectCategories = ["Work", "Campus", "School", "Design"] as const;
+
+export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
