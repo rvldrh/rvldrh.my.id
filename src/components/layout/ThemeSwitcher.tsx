@@ -46,7 +46,7 @@ export default function ThemeSwitcher({ className }: { className?: string }) {
               <motion.span
                 layoutId="theme-ring"
                 className="absolute inset-0 rounded-full border border-fg/50"
-                transition={{ type: "spring", stiffness: 500, damping: 35 }}
+                transition={{ duration: 0.2, ease: [0.2, 0.7, 0.2, 1] }}
               />
             ) : null}
             <span className="h-3 w-3 rounded-full" style={{ background: t.swatch }} />

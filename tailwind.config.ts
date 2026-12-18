@@ -28,7 +28,7 @@ const config: Config = {
         sans: ["var(--font-body)", ...defaultTheme.fontFamily.sans],
         mono: ["var(--font-mono)", ...defaultTheme.fontFamily.mono],
       },
-      borderRadius: { tile: "1.375rem" },
+      borderRadius: { tile: "1.25rem" },
       boxShadow: { glow: "var(--glow)" },
       maxWidth: { site: "75rem" },
       transitionTimingFunction: { out: "cubic-bezier(.2,.7,.2,1)" },

@@ -24,7 +24,7 @@ export default function FlipWords({ words, interval = 2600 }: { words: readonly 
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
           transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
-          className="inline-block font-semibold text-fg"
+          className="inline-block font-medium text-fg"
         >
           {words[i]}
         </motion.span>

@@ -64,7 +64,7 @@ export default function ProjectPage({ params }: Params) {
             </p>
           </Reveal>
           <Reveal delay={0.08}>
-            <h1 className="text-4xl font-semibold leading-[1.03] tracking-[-0.035em] md:text-6xl">{project.title}</h1>
+            <h1 className="text-4xl font-medium leading-[1.03] tracking-[-0.035em] md:text-6xl">{project.title}</h1>
           </Reveal>
           <Reveal delay={0.12}>
             <p className="max-w-2xl text-base leading-relaxed text-muted md:text-lg">{project.summary}</p>
@@ -123,7 +123,7 @@ export default function ProjectPage({ params }: Params) {
         <div className="flex flex-col gap-10">
           {project.highlights?.length ? (
             <Reveal as="section">
-              <h2 className="text-2xl font-semibold">What I did</h2>
+              <h2 className="text-2xl font-medium">What I did</h2>
               <ul className="mt-5 flex flex-col">
                 {project.highlights.map((h, i) => (
                   <li key={h} className="grid grid-cols-[2.5rem_1fr] gap-3 border-t border-line py-4 text-[15px] leading-relaxed text-muted">
@@ -135,14 +135,14 @@ export default function ProjectPage({ params }: Params) {
             </Reveal>
           ) : (
             <Reveal as="section">
-              <h2 className="text-2xl font-semibold">About this project</h2>
+              <h2 className="text-2xl font-medium">About this project</h2>
               <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{project.summary}</p>
             </Reveal>
           )}
 
           {rest.length ? (
             <Reveal as="section">
-              <h2 className="text-2xl font-semibold">More screens</h2>
+              <h2 className="text-2xl font-medium">More screens</h2>
               <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                 {rest.map((m) => (
                   <li key={m.src} className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-inner">
@@ -164,13 +164,13 @@ export default function ProjectPage({ params }: Params) {
           <span className="label flex items-center gap-2">
             <ArrowLeft /> Previous
           </span>
-          <span className="font-display text-lg font-semibold">{prev.title}</span>
+          <span className="font-display text-lg font-medium">{prev.title}</span>
         </Link>
         <Link href={`/projects/${next.slug}`} className="tile tile-interactive group flex flex-col items-end gap-1 p-5 text-right">
           <span className="label flex items-center gap-2">
             Next <ArrowRight />
           </span>
-          <span className="font-display text-lg font-semibold">{next.title}</span>
+          <span className="font-display text-lg font-medium">{next.title}</span>
         </Link>
       </nav>
     </article>

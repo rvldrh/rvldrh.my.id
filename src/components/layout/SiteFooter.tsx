@@ -8,7 +8,7 @@ export default function SiteFooter() {
     <footer className="no-print border-t border-line">
       <div className="mx-auto flex max-w-site flex-col gap-8 px-6 py-10 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-2">
-          <p className="font-display text-lg font-semibold">{profile.name}</p>
+          <p className="font-display text-lg font-medium">{profile.name}</p>
           <p className="text-sm text-subtle">
             © {year} · {profile.location}
           </p>

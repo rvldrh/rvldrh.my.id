@@ -53,14 +53,14 @@ export default function SelectedWork({ shots }: { shots: WorkShot[] }) {
 
   return (
     <div className="flex h-full flex-col gap-3">
-      <div className="flex items-center justify-between gap-3 px-2 pt-1.5">
+      <div className="flex items-center justify-between gap-3 px-3 pt-2">
         <p className="label">Selected work</p>
         <Link href="/projects" className="text-xs text-subtle hover:text-fg">
           All projects
         </Link>
       </div>
 
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-line bg-inner">
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-line bg-inner">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={shot.slug}
@@ -75,17 +75,17 @@ export default function SelectedWork({ shots }: { shots: WorkShot[] }) {
         </AnimatePresence>
       </div>
 
-      <div className="flex flex-wrap items-end justify-between gap-3 px-2">
+      <div className="flex flex-wrap items-end justify-between gap-3 px-3">
         <div className="min-w-0">
           <p className="label">{shot.meta}</p>
-          <h3 className="mt-1 text-2xl font-semibold">{shot.title}</h3>
+          <h3 className="mt-1 text-2xl font-medium">{shot.title}</h3>
         </div>
         <Link href={`/projects/${shot.slug}`} className="link-accent">
           Case study <ArrowUpRight />
         </Link>
       </div>
 
-      <div role="group" aria-label="Choose a project" className="mt-auto grid grid-cols-6 gap-2 px-0.5 pb-0.5">
+      <div role="group" aria-label="Choose a project" className="mt-auto grid grid-cols-6 gap-2 px-1 pb-1">
         {shots.map((s, idx) => (
           <button
             key={s.slug}
@@ -94,7 +94,7 @@ export default function SelectedWork({ shots }: { shots: WorkShot[] }) {
             aria-pressed={idx === i}
             aria-label={`Show ${s.title}`}
             className={cn(
-              "relative aspect-[4/3] overflow-hidden rounded-lg border-2 bg-inner transition-[opacity,border-color,transform] duration-200 hover:-translate-y-0.5",
+              "relative aspect-[4/3] overflow-hidden rounded-lg border-2 bg-inner transition-[opacity,border-color] duration-200",
               idx === i ? "border-accent-text opacity-100" : "border-transparent opacity-55 hover:opacity-90"
             )}
           >

@@ -6,7 +6,7 @@ type Variant = "primary" | "secondary" | "ghost";
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-accent text-on-accent shadow-glow hover:bg-accent-strong font-semibold",
+    "bg-accent text-on-accent hover:bg-accent-strong font-medium",
   secondary:
     "border border-line-strong text-fg hover:border-fg/40 hover:bg-inner font-medium",
   ghost: "text-muted hover:text-fg hover:bg-inner font-medium",
@@ -26,7 +26,7 @@ export default function ButtonLink({
   className?: string;
 }) {
   const cls = cn(
-    "group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-5 text-sm transition-[background-color,border-color,transform] duration-200 active:scale-[0.98]",
+    "group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 text-sm transition-[background-color,border-color,transform] duration-200 active:scale-[0.98]",
     styles[variant],
     className
   );

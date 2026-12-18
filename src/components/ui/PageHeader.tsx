@@ -16,7 +16,7 @@ export default function PageHeader({
         <p className="label">{eyebrow}</p>
       </Reveal>
       <Reveal delay={0.05}>
-        <h1 className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.035em] md:text-7xl">
+        <h1 className="max-w-4xl text-5xl font-medium leading-[1.02] tracking-[-0.035em] md:text-7xl">
           {title}
         </h1>
       </Reveal>

@@ -69,7 +69,7 @@ export default function GalleryBoard({ items }: { items: GalleryItem[] }) {
                   {g.type === "video" ? (
                     <>
                       <AutoVideo src={g.src} label={g.alt} />
-                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-bg/85 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-fg backdrop-blur-sm">
+                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-bg/85 px-2 py-1 font-mono text-[11px] text-fg backdrop-blur-sm">
                         <Play width={11} height={11} /> Video
                       </span>
                     </>
@@ -79,7 +79,7 @@ export default function GalleryBoard({ items }: { items: GalleryItem[] }) {
                       alt={g.alt}
                       fill
                       sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      className="object-cover object-top"
                     />
                   )}
                 </button>
@@ -88,7 +88,7 @@ export default function GalleryBoard({ items }: { items: GalleryItem[] }) {
                     <span className="text-accent-text">{g.category}</span>
                     {g.year ? <span>{g.year}</span> : null}
                   </span>
-                  <span className="font-display text-[17px] font-semibold leading-snug">{g.title}</span>
+                  <span className="font-display text-[17px] font-medium leading-snug">{g.title}</span>
                   <span className="text-[13px] leading-relaxed text-muted">{g.description}</span>
                   {g.project ? (
                     <Link href={`/projects/${g.project}`} className="link-accent self-start">

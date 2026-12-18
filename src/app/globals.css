@@ -49,14 +49,14 @@
   --surface-rgb: 17 17 17;
   --inner: #1a1a1a;
   --inner-rgb: 26 26 26;
-  --border: rgba(255, 42, 42, 0.2);
-  --line: rgba(255, 42, 42, 0.3);
-  --tile-hover: rgba(255, 42, 42, 0.6);
+  --border: #222222;
+  --line: #2e2e2e;
+  --tile-hover: rgba(255, 255, 255, 0.18);
   --accent-rgb: 255 42 42; /* #FF2A2A */
   --accent-strong: #e62222;
   --accent-text: #ff3b30;
   --on-accent: #0a0a0a;
-  --glow: 0 0 22px rgba(255, 30, 30, 0.45);
+  --glow: none;
 }
 
 @layer base {
@@ -105,36 +105,16 @@
 
 @layer components {
   .label {
-    @apply font-mono text-xs uppercase tracking-[0.08em] text-subtle;
+    @apply text-[13px] text-subtle;
   }
 
-  /* Bento tile with a soft spotlight that follows the pointer. */
+  /* Bento tile. Hover only steps the hairline up. */
   .tile {
     @apply relative overflow-hidden rounded-tile border border-line bg-surface;
-    transition:
-      transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
-      border-color 0.3s ease;
-  }
-  .tile::before {
-    content: "";
-    pointer-events: none;
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    background: radial-gradient(
-      420px circle at var(--mx, 50%) var(--my, 50%),
-      rgb(var(--accent-rgb) / 0.09),
-      transparent 60%
-    );
+    transition: border-color 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .tile-interactive:hover {
-    transform: translateY(-3px);
     border-color: var(--tile-hover);
-  }
-  .tile-interactive:hover::before {
-    opacity: 1;
   }
 
   .chip {
@@ -142,7 +122,7 @@
   }
 
   .link-accent {
-    @apply inline-flex min-h-[44px] items-center gap-1.5 text-sm text-accent-text transition-[gap] duration-200 hover:gap-2.5;
+    @apply inline-flex min-h-[44px] items-center gap-2 text-sm text-accent-text transition-colors duration-150 hover:text-fg;
   }
 }
 

@@ -73,7 +73,7 @@ export default function SiteNav() {
                     <motion.span
                       layoutId="nav-pill"
                       className="absolute inset-0 rounded-lg bg-inner"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      transition={{ duration: 0.2, ease: [0.2, 0.7, 0.2, 1] }}
                     />
                   ) : null}
                   <span className="relative">{item.label}</span>
@@ -87,7 +87,7 @@ export default function SiteNav() {
           <ThemeSwitcher className="hidden sm:flex" />
           <a
             href={profile.contactHref}
-            className="hidden min-h-[40px] items-center rounded-xl bg-accent px-4 text-sm font-semibold text-on-accent shadow-glow transition-colors hover:bg-accent-strong sm:inline-flex"
+            className="hidden min-h-[40px] items-center rounded-xl bg-accent px-4 text-sm font-medium text-on-accent transition-colors hover:bg-accent-strong sm:inline-flex"
           >
             Let&apos;s talk
           </a>
@@ -131,7 +131,7 @@ export default function SiteNav() {
               <ThemeSwitcher />
               <a
                 href={profile.contactHref}
-                className="inline-flex min-h-[44px] items-center rounded-xl bg-accent px-4 text-sm font-semibold text-on-accent"
+                className="inline-flex min-h-[44px] items-center rounded-xl bg-accent px-4 text-sm font-medium text-on-accent"
               >
                 Let&apos;s talk
               </a>

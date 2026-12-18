@@ -171,8 +171,8 @@ export default function Lightbox({
           </div>
 
           <div className="mx-auto w-full max-w-3xl px-6 pb-6 pt-4 text-center" onClick={(e) => e.stopPropagation()}>
-            <p className="font-display text-lg font-semibold text-white">{item.title}</p>
-            {item.meta ? <p className="mt-1 font-mono text-xs uppercase tracking-wider text-white/55">{item.meta}</p> : null}
+            <p className="font-display text-lg font-medium text-white">{item.title}</p>
+            {item.meta ? <p className="mt-1 font-mono text-xs text-white/55">{item.meta}</p> : null}
             {item.description ? <p className="mt-2 text-sm leading-relaxed text-white/70">{item.description}</p> : null}
           </div>
         </motion.div>

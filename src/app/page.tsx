@@ -54,27 +54,27 @@ export default function HomePage() {
     <div className="mx-auto max-w-site px-4 pb-20 pt-24 sm:px-6 md:pt-28">
       {/* Old anchor targets keep working: /#hero, /#about */}
       <span id="hero" />
-      <div id="about" className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-4">
+      <div id="about" className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {/* Intro */}
         <Tile className="flex flex-col justify-between gap-8 p-7 md:col-span-2 lg:row-span-2 lg:p-8" interactive={false}>
           <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className="relative h-14 w-14 overflow-hidden rounded-2xl border border-line-strong">
+          <div className="flex items-center gap-4">
+            <div className="relative h-14 w-14 overflow-hidden rounded-xl border border-line-strong">
               <Image src={profile.photo} alt={profile.name} fill sizes="56px" priority className="object-cover object-top" />
             </div>
             <div>
-              <p className="text-[15px] font-semibold">{profile.name}</p>
+              <p className="text-[15px] font-medium">{profile.name}</p>
               <p className="label mt-0.5">{profile.title}</p>
             </div>
           </div>
             <span className="inline-flex items-center gap-2 rounded-full border border-line-strong px-3 py-1.5 text-xs text-muted">
-              <span className="h-[7px] w-[7px] animate-pulse-dot rounded-full bg-live" />
+              <span className="h-2 w-2 rounded-full bg-live" />
               {profile.available}
             </span>
           </div>
           <div className="flex flex-col gap-4">
-            <h1 className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-5xl lg:text-[3.35rem]">
-              I build the web apps teams <span className="text-accent-text">run on every day.</span>
+            <h1 className="text-[40px] font-medium leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[56px]">
+              I build the web apps teams <span className="text-accent-text">run on every day</span>
             </h1>
             <p className="max-w-md text-base leading-relaxed text-muted">
               I work as a <FlipWords words={profile.roles} />, {profile.tagline}
@@ -106,7 +106,7 @@ export default function HomePage() {
           ].map((s) => (
             <Link key={s.label} href={s.href} className="group flex flex-col gap-1">
               <span
-                className={`font-display text-[2.6rem] font-semibold leading-none tracking-[-0.03em] ${s.accent ? "text-accent-text" : ""}`}
+                className={`font-display text-[40px] font-medium leading-none tracking-[-0.03em] tabular-nums ${s.accent ? "text-accent-text" : ""}`}
               >
                 <Counter value={s.n} />
               </span>
@@ -119,10 +119,10 @@ export default function HomePage() {
         {/* Now */}
         <Tile delay={0.1} className="flex flex-col justify-between gap-4 p-6">
           <p className="label flex items-center gap-2">
-            <span className="h-[7px] w-[7px] animate-pulse-dot rounded-full bg-live" />
+            <span className="h-2 w-2 animate-pulse-dot rounded-full bg-live" />
             Now · <LiveClock timeZone={profile.timezone} /> WIB
           </p>
-          <p className="font-display text-lg font-semibold leading-snug">{profile.now}</p>
+          <p className="font-display text-lg font-medium leading-snug">{profile.now}</p>
         </Tile>
 
         {/* Find me */}
@@ -135,7 +135,7 @@ export default function HomePage() {
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[42px] items-center justify-between gap-3 rounded-xl border border-line-strong px-3 text-sm transition-colors hover:border-fg/30 hover:bg-inner"
+                  className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-line-strong px-3 text-sm transition-colors hover:border-fg/30 hover:bg-inner"
                 >
                   <span className="flex items-center gap-2.5">
                     <FontAwesomeIcon icon={s.icon} className="h-3.5 w-3.5 text-muted" />
@@ -149,7 +149,7 @@ export default function HomePage() {
         </Tile>
 
         {/* Selected work */}
-        <Tile id="projects" delay={0.05} className="p-3.5 md:col-span-2 lg:row-span-2">
+        <Tile id="projects" delay={0.05} className="p-2 md:col-span-2 lg:row-span-2">
           <SelectedWork shots={shots} />
         </Tile>
 
@@ -173,20 +173,20 @@ export default function HomePage() {
             {services.map((s) => (
               <li
                 key={s.id}
-                className="group flex flex-col gap-4 rounded-2xl border border-line bg-inner/60 p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-line-strong"
+                className="group flex flex-col gap-4 rounded-xl border border-line bg-inner/60 p-5 transition-colors duration-200 hover:border-line-strong"
               >
                 <div className="flex -space-x-1.5">
                   {s.icons.map((icon) => (
                     <span
                       key={icon}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface p-1.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface p-2"
                     >
                       <Image src={icon} alt="" width={24} height={24} className="h-5 w-5 object-contain" />
                     </span>
                   ))}
                 </div>
                 <div>
-                  <h2 className="text-xl font-semibold">{s.title}</h2>
+                  <h2 className="text-xl font-medium">{s.title}</h2>
                   <p className="mt-1 text-sm text-fg/90">{s.shortDescription}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{s.description}</p>
                 </div>
@@ -200,7 +200,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="label">Certificates</p>
-              <h2 className="mt-1.5 text-[22px] font-semibold">
+              <h2 className="mt-1.5 text-xl font-medium">
                 {stats.certificates} certificates, from BNSP to Google
               </h2>
             </div>
@@ -218,7 +218,7 @@ export default function HomePage() {
                       alt={`${c.title} certificate`}
                       fill
                       sizes="(min-width:1024px) 130px, 45vw"
-                      className="object-cover object-top saturate-[.85] transition-[transform,filter] duration-500 group-hover:-rotate-1 group-hover:scale-[1.04] group-hover:saturate-100"
+                      className="object-cover object-top saturate-[.85] transition-[filter] duration-300 group-hover:saturate-100"
                     />
                   </span>
                   <span className="text-[11px] leading-snug text-muted">{c.title}</span>
@@ -233,7 +233,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="label">Gallery</p>
-              <h2 className="mt-1.5 text-[22px] font-semibold">
+              <h2 className="mt-1.5 text-xl font-medium">
                 {stats.galleryImages} screens and {stats.galleryVideos} demo videos
               </h2>
             </div>
@@ -250,7 +250,7 @@ export default function HomePage() {
                     alt={g.alt}
                     fill
                     sizes="(min-width:1024px) 180px, 30vw"
-                    className="object-cover object-top saturate-[.85] transition-[transform,filter] duration-500 group-hover:scale-[1.05] group-hover:saturate-100"
+                    className="object-cover object-top saturate-[.85] transition-[filter] duration-300 group-hover:saturate-100"
                   />
                 </Link>
               </li>
@@ -301,11 +301,11 @@ export default function HomePage() {
           <p className="label">Education</p>
           <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <p className="font-display text-[17px] font-semibold">Universitas Brawijaya</p>
+            <p className="font-display text-lg font-medium">Universitas Brawijaya</p>
             <p className="mt-0.5 text-[13px] text-muted">Information Technology, FILKOM · 2025–now</p>
           </div>
           <div>
-            <p className="font-display text-[17px] font-semibold">SMK Telkom Malang</p>
+            <p className="font-display text-lg font-medium">SMK Telkom Malang</p>
             <p className="mt-0.5 text-[13px] text-muted">Software Engineering · 2022–2025</p>
           </div>
           </div>
@@ -328,8 +328,8 @@ export default function HomePage() {
           <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
             <div className="flex flex-col gap-6">
               <p className="label">Get in touch</p>
-              <h2 className="max-w-2xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-6xl">
-                Have a project in mind? Let&apos;s make it <span className="text-accent-text">happen</span>.
+              <h2 className="max-w-2xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">
+                Have a project in mind? Let&apos;s make it <span className="text-accent-text">happen</span>
               </h2>
               <div className="flex flex-wrap gap-2.5">
                 <ButtonLink href={profile.contactHref} external>

@@ -40,8 +40,8 @@ export default function FilterPills<T extends string>({
             {active ? (
               <motion.span
                 layoutId={`pill-${id}`}
-                className="absolute inset-0 rounded-full bg-accent shadow-glow"
-                transition={{ type: "spring", stiffness: 450, damping: 36 }}
+                className="absolute inset-0 rounded-full bg-accent"
+                transition={{ duration: 0.2, ease: [0.2, 0.7, 0.2, 1] }}
               />
             ) : null}
             <span className="relative">

@@ -24,7 +24,7 @@ export function ProjectCover({ project, sizes, priority }: { project: Project; s
       fill
       sizes={sizes}
       priority={priority}
-      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+      className="object-cover object-top"
     />
   );
 }
@@ -56,7 +56,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             <span className="text-accent-text">{project.category}</span>
             {project.organization ? ` / ${project.organization}` : ""}
           </p>
-          <h2 className="text-xl font-semibold leading-tight">{project.title}</h2>
+          <h2 className="text-xl font-medium leading-tight">{project.title}</h2>
           <p className="line-clamp-3 text-sm leading-relaxed text-muted">{project.summary}</p>
         </div>
         <ul className="mt-auto flex flex-wrap gap-1.5" aria-label="Stack">
@@ -78,7 +78,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
                     ? "Live site"
                     : "No public repo"}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-accent-text transition-[gap] group-hover:gap-2.5">
+          <span className="inline-flex items-center gap-1.5 text-accent-text transition-colors group-hover:text-fg">
             Case study <ArrowUpRight />
           </span>
         </div>

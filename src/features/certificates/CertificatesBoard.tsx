@@ -72,10 +72,10 @@ export default function CertificatesBoard({ certificates }: { certificates: Cert
                     alt=""
                     fill
                     sizes="(min-width:1280px) 290px, (min-width:640px) 45vw, 100vw"
-                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    className="object-cover object-top"
                   />
                   {c.back ? (
-                    <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-bg/85 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-fg backdrop-blur-sm">
+                    <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-md bg-bg/85 px-2 py-1 font-mono text-[11px] text-fg backdrop-blur-sm">
                       <Flip width={12} height={12} /> 2 sides
                     </span>
                   ) : null}
@@ -85,7 +85,7 @@ export default function CertificatesBoard({ certificates }: { certificates: Cert
                     <span className="text-accent-text">{c.category}</span>
                     {c.year ? ` · ${c.year}` : ""}
                   </span>
-                  <span className="font-display text-[17px] font-semibold leading-snug">{c.title}</span>
+                  <span className="font-display text-[17px] font-medium leading-snug">{c.title}</span>
                   <span className="text-[13px] text-muted">{c.issuer}</span>
                 </span>
               </button>

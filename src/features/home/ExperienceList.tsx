@@ -32,7 +32,7 @@ export default function ExperienceList({ items }: { items: Experience[] }) {
                 <span className="text-fg">{e.designation}</span>
                 <span className="text-subtle"> · {e.company}</span>
                 {e.isCurrentJob ? (
-                  <span className="ml-2 inline-flex items-center gap-1 align-middle font-mono text-[10px] uppercase tracking-wider text-live">
+                  <span className="ml-2 inline-flex items-center gap-1 align-middle text-xs text-live">
                     <span className="h-1.5 w-1.5 rounded-full bg-live" />
                     now
                   </span>
@@ -59,7 +59,7 @@ export default function ExperienceList({ items }: { items: Experience[] }) {
                   className="overflow-hidden"
                 >
                   <div className="pb-4">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-subtle">
+                    <p className="font-mono text-xs text-subtle">
                       {[e.startDate, e.isCurrentJob ? "Present" : e.endDate].filter(Boolean).join(" – ")} ·{" "}
                       {[e.employmentType, e.location].filter(Boolean).join(" · ")}
                     </p>

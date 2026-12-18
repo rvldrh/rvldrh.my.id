@@ -59,7 +59,7 @@ export default function CVPage() {
           <Image src={profile.photo} alt={profile.name} fill sizes="112px" priority className="object-cover object-top" />
         </div>
         <div className="flex-1">
-          <h1 className="text-4xl font-semibold tracking-[-0.03em] md:text-5xl">{profile.name}</h1>
+          <h1 className="text-4xl font-medium tracking-[-0.03em] md:text-5xl">{profile.name}</h1>
           <p className="mt-1 text-lg text-accent-text">Web Developer · {profile.title}</p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
             <li className="inline-flex items-center gap-2">
@@ -104,7 +104,7 @@ export default function CVPage() {
             {experiences.map((e) => (
               <li key={`${e.designation}-${e.company}-${e.startDate}`} className="print:break-inside-avoid">
                 <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6">
-                  <h3 className="text-lg font-semibold">
+                  <h3 className="text-lg font-medium">
                     {e.designation}
                     <span className="font-normal text-muted"> · {e.company}</span>
                   </h3>
@@ -129,7 +129,7 @@ export default function CVPage() {
             {cvProjects.map((p) => (
               <li key={p.slug} className="flex flex-col gap-1 py-3 first:pt-0 md:flex-row md:items-baseline md:justify-between md:gap-6">
                 <div>
-                  <p className="font-semibold">{p.title}</p>
+                  <p className="font-medium">{p.title}</p>
                   <p className="text-sm text-muted">
                     {[p.organization, p.category].filter(Boolean).join(" · ")}
                   </p>
@@ -149,14 +149,14 @@ export default function CVPage() {
           <ul className="flex flex-col gap-4 text-sm">
             <li className="flex flex-col md:flex-row md:justify-between">
               <span>
-                <span className="font-semibold">Universitas Brawijaya</span>
+                <span className="font-medium">Universitas Brawijaya</span>
                 <span className="text-muted"> · Bachelor of Information Technology, FILKOM</span>
               </span>
               <span className="font-mono text-xs text-subtle">2025 – Present</span>
             </li>
             <li className="flex flex-col md:flex-row md:justify-between">
               <span>
-                <span className="font-semibold">SMK Telkom Malang</span>
+                <span className="font-medium">SMK Telkom Malang</span>
                 <span className="text-muted"> · Software Engineering</span>
               </span>
               <span className="font-mono text-xs text-subtle">2022 – 2025</span>
