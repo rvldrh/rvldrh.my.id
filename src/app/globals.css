@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Three palettes. Crimson & Charcoal is the default. */
+:root,
+[data-theme="crimson"] {
+  --bg: #0d0d0d;
+  --bg-rgb: 13 13 13;
+  --surface: #1a1a1a;
+  --surface-rgb: 26 26 26;
+  --inner: #232323;
+  --inner-rgb: 35 35 35;
+  --border: #2a2a2a;
+  --line: #363636;
+  --tile-hover: rgba(255, 255, 255, 0.18);
+  --fg-rgb: 237 237 237;
+  --muted: #a3a3a3;
+  --subtle: #8f8f8f;
+  --accent-rgb: 225 29 72; /* #E11D48 */
+  --accent-strong: #be123c;
+  --accent-text: #f43f5e;
+  --on-accent: #ffffff;
+  --glow: none;
+  color-scheme: dark;
+}
+
+[data-theme="oxblood"] {
+  --bg: #0a0a0a;
+  --bg-rgb: 10 10 10;
+  --surface: #121212;
+  --surface-rgb: 18 18 18;
+  --inner: #1a1a1a;
+  --inner-rgb: 26 26 26;
+  --border: #222222;
+  --line: #2e2e2e;
+  --tile-hover: rgba(255, 255, 255, 0.18);
+  --accent-rgb: 168 53 46; /* #A8352E */
+  --accent-strong: #8e2a26;
+  --accent-text: #e0716a;
+  --on-accent: #f2f2f2;
+  --glow: none;
+}
+
+[data-theme="scarlet"] {
+  --bg: #050505;
+  --bg-rgb: 5 5 5;
+  --surface: #111111;
+  --surface-rgb: 17 17 17;
+  --inner: #1a1a1a;
+  --inner-rgb: 26 26 26;
+  --border: #222222;
+  --line: #2e2e2e;
+  --tile-hover: rgba(255, 255, 255, 0.18);
+  --accent-rgb: 255 42 42; /* #FF2A2A */
+  --accent-strong: #e62222;
+  --accent-text: #ff3b30;
+  --on-accent: #0a0a0a;
+  --glow: none;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-feature-settings: "ss01", "cv11";
+    transition: background-color 0.3s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background: rgb(var(--accent-rgb));
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .label {
+    @apply text-[13px] text-subtle;
+  }
+
+  /* Bento tile. Hover only steps the hairline up. */
+  .tile {
+    @apply relative overflow-hidden rounded-tile border border-line bg-surface;
+    transition: border-color 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tile-interactive:hover {
+    border-color: var(--tile-hover);
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-lg border border-line-strong px-2.5 py-1 text-[13px] text-muted;
+  }
+
+  .link-accent {
+    @apply inline-flex min-h-[44px] items-center gap-2 text-sm text-accent-text transition-colors duration-150 hover:text-fg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root,
+  [data-theme] {
+    --bg: #ffffff;
+  --bg-rgb: 255 255 255;
+    --surface: #ffffff;
+  --surface-rgb: 255 255 255;
+    --inner: #ffffff;
+  --inner-rgb: 255 255 255;
+    --border: #dddddd;
+    --line: #dddddd;
+    --fg-rgb: 17 17 17;
+    --muted: #444444;
+    --subtle: #555555;
+    --accent-text: #9f1239;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ATS print resume (src/features/cv/PrintResume.tsx) */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .resume {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.35;
+    color: #111;
+  }
+  .resume h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18pt;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin: 0;
+  }
+  .resume h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 2px;
+    margin: 10pt 0 5pt;
+  }
+  .resume p {
+    margin: 0 0 3pt;
+  }
+  .resume-title {
+    font-size: 11pt;
+    margin-top: 2pt !important;
+  }
+  .resume-contact {
+    font-size: 9.5pt;
+    color: #333;
+  }
+  .resume-item {
+    margin-bottom: 6pt;
+    break-inside: avoid;
+  }
+  .resume-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12pt;
+  }
+  .resume-row span {
+    white-space: nowrap;
+  }
+  .resume ul {
+    margin: 1pt 0 0;
+    padding-left: 14pt;
+    list-style: disc;
+  }
+  .resume li {
+    margin-bottom: 1pt;
+  }
+  .resume section {
+    break-inside: auto;
+  }
+  .resume h2 {
+    break-after: avoid;
+  }
+}

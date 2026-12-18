@@ -1,12 +1,15 @@
-const Loading = () => {
+export default function Loading() {
   return (
-    <div className="fixed inset-0 flex flex-col dark:bg-[var(--bgColor)] bg-[var(--bgColor)] justify-center items-center w-screen h-screen p-4 m-0 overflow-hidden transition duration-300 ease-in-out z-[9999]">
-      <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-[var(--textColor)] border-opacity-50"></div>
-      <p className="text-center text-sm font-semibold mt-4">
-        Loading, please wait...
-      </p>
+    <div role="status" aria-live="polite" className="mx-auto max-w-site px-4 pb-20 pt-28 sm:px-6">
+      <span className="sr-only">Loading</span>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div
+            key={i}
+            className={`animate-pulse rounded-tile border border-line bg-surface ${i === 0 ? "h-80 md:col-span-2 lg:row-span-2 lg:h-auto" : "h-40"} ${i === 1 ? "md:col-span-2" : ""}`}
+          />
+        ))}
+      </div>
     </div>
   );
-};
-
-export default Loading;
+}
